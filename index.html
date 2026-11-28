@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0c22">
+<title>你最适合定居哪座城市 · 16城匹配报告</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#0a0c22}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#e9eaf5;line-height:1.72;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-2;background:radial-gradient(120% 70% at 18% 0%,#2b2470 0%,rgba(10,12,34,0) 58%),radial-gradient(110% 60% at 88% 6%,#0f3a63 0%,rgba(10,12,34,0) 62%),linear-gradient(180deg,#090b1f 0%,#0a0e28 55%,#070918 100%)}
+#stars{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;overflow:hidden;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.4;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:.8}}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 70px}
+.screen{display:none}
+.screen.on{display:block;animation:up .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:17px;font-size:17px;font-weight:800;letter-spacing:1px;color:#0b1030;background:linear-gradient(100deg,#8ff0ff,#a9b4ff 52%,#e2b6ff);box-shadow:0 12px 34px rgba(120,150,255,.34);font-family:inherit}
+.btn:active{transform:scale(.985);opacity:.92}
+.hero{padding:58px 0 0;text-align:center}
+.hero .orb{font-size:52px;line-height:1;filter:drop-shadow(0 10px 26px rgba(130,150,255,.45))}
+h1{font-size:28px;line-height:1.36;margin:20px 0 12px;font-weight:800;letter-spacing:.6px}
+h1 span{background:linear-gradient(100deg,#fff 10%,#aebcff 55%,#85e6ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12.5px;color:#98a2cc;letter-spacing:2.4px}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 17px}
+.intro{margin:26px 0;font-size:14.5px;color:#c6cbe6;white-space:pre-wrap;line-height:1.85}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 28px}
+.chip{font-size:12px;color:#a7b0d8;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:5px 12px;background:rgba(255,255,255,.045)}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8e98c4;padding:22px 0 9px}
+.qtop b{color:#b9c4f0;font-weight:600}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8ff0ff,#a9b4ff);transition:width .35s ease}
+.qsec{font-size:11.5px;color:#7883b2;letter-spacing:2px;margin:30px 0 8px}
+.qt{font-size:20px;line-height:1.55;font-weight:800;margin:0 0 22px;letter-spacing:.3px}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:15.5px;line-height:1.55;color:#dfe3f6;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:15px 16px;margin-bottom:11px;transition:.18s}
+.opt:active{background:rgba(150,170,255,.22);border-color:rgba(150,170,255,.5);transform:scale(.99)}
+.midbox{text-align:center;padding:110px 0 0}
+.midring{width:104px;height:104px;margin:0 auto 24px;border-radius:50%;border:2px dashed rgba(150,170,255,.45);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#b6c2ff;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.midtxt{font-size:21px;font-weight:800;letter-spacing:1px}
+.midsub{font-size:13.5px;color:#98a2cc;margin-top:10px;white-space:pre-wrap;line-height:1.9}
+.ldwrap{text-align:center;padding:130px 0 0}
+.ldring{width:64px;height:64px;margin:0 auto 26px;border-radius:50%;border:3px solid rgba(160,180,255,.2);border-top-color:#9fd6ff;animation:spin 1s linear infinite}
+.ld-item{font-size:13.5px;color:#6f7aa8;margin-bottom:11px;transition:.4s}
+.ld-item.on{color:#bfe8ff}
+.res-hero{text-align:center;padding:40px 0 0}
+.res-emo{font-size:56px;line-height:1;filter:drop-shadow(0 10px 26px rgba(130,150,255,.4))}
+.res-city{font-size:38px;font-weight:900;letter-spacing:4px;margin:12px 0 6px;background:linear-gradient(100deg,#fff,#a9b9ff 55%,#8ce6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res-tag{font-size:14px;color:#c4ccf0;letter-spacing:1px}
+.res-pct{margin:18px auto 0}
+.res-pct .num{font-size:40px;font-weight:900;color:#9fe6ff;line-height:1}
+.res-pct .num i{font-size:15px;font-style:normal;color:#8b96c2;margin-left:2px}
+.res-pct .lb{font-size:11.5px;color:#7f8ab8;letter-spacing:1.6px;margin-top:6px}
+.sec{margin:34px 0 0}
+.sec-h{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.sec-n{font-size:11px;font-weight:800;color:#0b1030;background:linear-gradient(100deg,#9fe6ff,#b9c2ff);border-radius:7px;padding:2px 7px;letter-spacing:.5px}
+.sec-t{font-size:16px;font-weight:800;letter-spacing:.5px}
+.sec-b{font-size:14.8px;color:#cdd3ea;line-height:1.9;white-space:pre-wrap}
+.why{font-size:14.2px;color:#c9d0ea;line-height:1.85;margin-bottom:13px;padding-left:12px;border-left:2px solid rgba(150,170,255,.4)}
+.why b{color:#a8e2ff;font-weight:700}
+.dimrow{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px;color:#aab3d8}
+.dimrow .nm{width:62px;flex:none}
+.dimrow .tr{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.dimrow .tr>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8ff0ff,#a9b4ff)}
+.dimrow .vl{width:32px;text-align:right;color:#8f9ac4}
+.rank{font-size:13.5px}
+.rank .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.rank .no{width:20px;color:#6f7aa8}
+.rank .ct{flex:1;color:#c2c9e6}
+.rank .pc{color:#8f9ac4}
+.rank .row.top .ct{color:#a8e2ff;font-weight:700}
+.rank .row.top .pc{color:#9fe6ff}
+.report{margin-top:26px;font-size:11.5px;color:#6b76a3;line-height:1.9;border-top:1px dashed rgba(255,255,255,.13);padding-top:16px;white-space:pre-wrap}
+.shopnote{margin-top:20px;text-align:center;font-size:13px;color:#9aa5d0;background:rgba(150,170,255,.09);border:1px solid rgba(150,170,255,.2);border-radius:14px;padding:13px}
+.radar{display:block;margin:8px auto 2px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main class="wrap">
+
+<section id="s-intro" class="screen on">
+  <div class="hero">
+    <div class="orb">🌏</div>
+    <h1><span>你最适合<br>定居哪座城市</span></h1>
+    <div class="sub">16 城 · 7 维匹配 · 24 题</div>
+  </div>
+  <div class="card intro" id="introTxt"></div>
+  <div class="meta">
+    <span class="chip">24 道生活情景题</span>
+    <span class="chip">约 4 分钟</span>
+    <span class="chip">答完即出报告</span>
+  </div>
+  <button class="btn" onclick="startQuiz()">开始测试</button>
+</section>
+
+<section id="s-quiz" class="screen">
+  <div class="qtop"><span id="qIdx"></span><span id="qPct"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="qsec" id="qSec"></div>
+  <div class="qt" id="qTxt"></div>
+  <div id="qOpts"></div>
+</section>
+
+<section id="s-mid" class="screen">
+  <div class="midbox">
+    <div class="midring" id="midRing"></div>
+    <div class="midtxt" id="midTxt"></div>
+    <div class="midsub" id="midSub"></div>
+    <button class="btn" style="margin-top:44px" onclick="nextSeg()">继续</button>
+  </div>
+</section>
+
+<section id="s-load" class="screen">
+  <div class="ldwrap">
+    <div class="ldring"></div>
+    <div class="ld-item" id="ld1">正在读取你的 7 个维度…</div>
+    <div class="ld-item" id="ld2">正在比对中国 16 座城市…</div>
+    <div class="ld-item" id="ld3">正在生成你的定居报告…</div>
+  </div>
+</section>
+
+<section id="s-res" class="screen">
+  <div class="res-hero">
+    <div class="res-emo" id="rEmo"></div>
+    <div class="res-city" id="rCity"></div>
+    <div class="res-tag" id="rTag"></div>
+    <div class="res-pct"><div class="num" id="rPct"></div><div class="lb">与你的匹配度</div></div>
+  </div>
+  <div id="rBody"></div>
+</section>
+
+</main>
+<script>
+var DATA = {
+title: "你最适合定居哪座城市",
+sub: "16城 · 7维匹配 · 24题",
+intro: "先说清楚：这不是心理测验，也不是什么科学测评。\n它是一份「16 座城市 × 7 个维度」的匹配报告。\n\n24 道题，测的不是你「向往」哪座城，而是你真住进去之后，会不会活得下去。\n\n答完会给你一份 5 屏报告：你的 7 维画像、为什么是这座城、要小心什么、不去这里还能去哪、16 座城市的完整匹配排行。",
+axes: ["都市密度","热闹社交","野心浓度","生活手感","秩序感","山海指数","人情归属"],
+axesDesc: [
+"你要的城市有多「大」——地铁、商圈、岗位、资源，是不是下楼就有。",
+"你需要多少人味儿。有人靠饭搭子活着，有人三天不说话也不难受。",
+"你想赢的程度。愿不愿意用几年时间，去换一个更高的位置。",
+"你能不能好好吃饭、好好睡觉、把日子过出味道。",
+"你对确定性的需求。规则清楚、事情可预期，你才睡得着。",
+"你需要多少自然。山、海、云、风，对你是调味品还是必需品。",
+"你多快能把一个地方变成「我的地方」。熟人、根、走在路上有人认得出你。"
+],
+questions: [
+{t:"周六早上七点，宿舍楼道里已经有人在洗衣服。你——", o:[
+["把被子拉过头顶，睡到自然醒",{4:2}],
+["躺着刷手机，等饿了再起",{4:1}],
+["干脆起来，煎个蛋煮个面",{4:1,7:1}],
+["起床，今天还有一堆事要做",{5:2}]
+]},
+{t:"朋友问你要不要一起去个新地方待一周，你先问的是——", o:[
+["那边有地铁和便利店吗",{1:2}],
+["晚上有什么可逛的",{2:1,1:1}],
+["附近有山有海吗",{6:1}],
+["住的地方安不安静",{5:1}]
+]},
+{t:"手机相册往下拉，占位置最多的是——", o:[
+["楼、路、地铁、夜景",{1:2}],
+["山、海、云、树",{6:2}],
+["和朋友吃饭的合照",{2:2}],
+["猫、墙角、一些没意义的小东西",{4:1,6:1}]
+]},
+{t:"一个完全空的下午，你会怎么过？", o:[
+["收拾一下，把该做的事做完",{5:2}],
+["约人出门，随便逛逛",{2:2}],
+["待在宿舍把剧刷完",{4:2}],
+["一个人出去走走，走到哪算哪",{6:1,2:1}]
+]},
+{t:"你的桌面现在是什么样？", o:[
+["很乱，但我找得到东西",{4:1}],
+["分好类，什么都在固定位置",{5:2}],
+["只留正在用的，其他全收起来",{5:1,3:1}],
+["空得像没人住",{6:1}]
+]},
+{t:"刚到一个陌生城市，什么事最让你不安？", o:[
+["生病了不知道该找谁",{7:2}],
+["周末一个人不知道去哪",{2:2}],
+["找不到合适的工作",{3:2}],
+["城市太吵，晚上睡不着",{4:1,7:1}]
+]},
+{t:"看到同届的人已经年薪很高，你的第一反应是——", o:[
+["有点急，我也想赶紧起来",{3:2}],
+["羡慕，但我不想拿命换",{4:1,3:1}],
+["各人有各人的节奏",{4:2}],
+["先加个好友，看看能不能带带我",{2:1,3:1}]
+]},
+{t:"宿舍楼下新开了一家店，你最希望是——", o:[
+["能坐一下午的咖啡馆",{4:2}],
+["开到大半夜的烧烤摊",{2:2}],
+["24 小时便利店",{1:2}],
+["卖手作和杂货的小铺",{4:1,6:1}]
+]},
+{t:"从住的地方到市中心要 40 分钟，你觉得——", o:[
+["太远了，我的生活半径必须小",{4:1,1:1}],
+["还好，反正我也不常去市中心",{6:1}],
+["不行，我要住在热闹的地方",{1:2,2:1}],
+["无所谓，我出门都按计划来",{5:2}]
+]},
+{t:"如果只能看一条信息来选城市，你最想先知道——", o:[
+["工资和房价",{3:2}],
+["好不好吃",{4:2,6:1}],
+["有没有山和海",{6:2}],
+["人好不好相处",{2:1,7:1}]
+]},
+{t:"到了新城市，你最快会拥有的东西是——", o:[
+["一份工作",{3:2}],
+["一家常去的店",{4:2,2:1}],
+["一群饭搭子",{2:2}],
+["一个能独处的角落",{6:1,4:1}]
+]},
+{t:"老同学突然来你的城市玩两天，你会——", o:[
+["提前把行程排好",{5:2}],
+["带他去我平时爱去的地方",{4:2,5:1}],
+["叫上我在这边的朋友一起",{2:2}],
+["带他去城郊看山看海",{6:2}]
+]},
+{t:"你更想要哪种邻居？", o:[
+["见面点头，互不打扰",{5:2}],
+["会给你送自己做的菜",{7:2}],
+["半夜还能一起下楼吃宵夜",{2:2}],
+["家里有猫，我可以去摸",{4:2,7:1}]
+]},
+{t:"你对「卷」的态度是——", o:[
+["卷得动就卷，我想赢",{3:2}],
+["不卷，我要生活",{4:2}],
+["看跟谁，喜欢的人我可以一起卷",{2:2,3:1}],
+["我卷规则，不卷人",{5:2}]
+]},
+{t:"周末你更愿意把时间花在——", o:[
+["加班，或者学点新东西",{3:2,4:1}],
+["睡到自然醒，然后好好做顿饭",{4:2}],
+["爬山、看海、去郊外",{6:2}],
+["和朋友在城里乱逛",{2:2}]
+]},
+{t:"选城市时，你最先排除的是——", o:[
+["太偏远，出门不方便",{1:2}],
+["太挤，人贴人",{4:1,1:1}],
+["太闲，没事可做",{3:2}],
+["太乱，办事没人管",{5:2}]
+]},
+{t:"「这地方山和海很漂亮，但工作机会一般」，你会——", o:[
+["不行，工作第一",{3:2}],
+["可以，我愿意为风景降一点薪",{6:2}],
+["先赚钱，以后再去看",{5:2,3:1}],
+["看情况，能远程就完美",{1:1,6:1}]
+]},
+{t:"你会因为什么觉得「我在这里有家了」？", o:[
+["有自己的房子",{7:2,5:1}],
+["有几个能随时打电话的人",{2:2}],
+["熟悉的路和常去的店",{4:2,2:1}],
+["一份做得下去的事业",{3:2}]
+]},
+{t:"「这里的方言你听不懂」，你会——", o:[
+["无所谓，我待在自己的圈子里",{1:1,5:1}],
+["慢慢学，学会了才算本地人",{7:2,5:1}],
+["有点隔，我更喜欢说普通话的地方",{1:2}],
+["反而觉得挺有意思",{6:1,2:1}]
+]},
+{t:"五年后你希望自己是什么状态？", o:[
+["在一线城市有个位置",{1:1,7:1}],
+["在喜欢的城市有份稳定的活",{5:1,4:2}],
+["有房有家，日子安稳",{7:2,4:1}],
+["自由，想去哪去哪",{6:2,7:1}]
+]},
+{t:"公司给你一个机会：去更大的平台，但要重新开始。你——", o:[
+["去，越大的地方越有机会",{3:2,1:1}],
+["不去，我在现在的地方挺好的",{4:2,3:1}],
+["先算一下得失再决定",{5:2}],
+["先看那个城市有没有山和海",{6:2}]
+]},
+{t:"你理想中窗外是什么？", o:[
+["一排排亮着的写字楼",{1:2,3:1}],
+["别人的屋顶和晾着的衣服",{4:2,7:1}],
+["一棵大树，或者一片山",{6:2,4:1}],
+["楼下的夜市，一直热闹到半夜",{2:2}]
+]},
+{t:"如果要在这里住十年，你最怕的是——", o:[
+["一直是一个人",{2:2,7:1}],
+["十年后还是买不起房",{3:2,5:1}],
+["每天重复一样的一天",{5:2,2:1}],
+["这里没有我想做的事",{3:2}]
+]},
+{t:"最后一个问题：现在给你一张单程票，你飞去哪？", o:[
+["楼最高、机会最多的地方",{3:2,1:1}],
+["有海有风、人不多的地方",{6:2,3:1}],
+["吃得最好、晚上最热闹的地方",{2:2,4:1}],
+["有熟人、有落脚点的地方",{7:2,1:1}]
+]}
+],
+results: [
+{e:"🏛",n:"北京",tag:"在北风里把自己活成一支队伍",p:[78,66,81,47,66,48,34],
+d:"你的野心和这座城市的体量是同一个量级。北京不喜欢含糊的人：它把机会摊在明面上，也把代价写在同一张纸上——通勤、房租、冬天刮脸的风。你会在这里被迫长大，被迫学会把「我想要」说清楚。它不温柔，但它认努力。\n如果你留下，多半不是因为喜欢，而是因为这里能装得下你想成为的那个人。",
+w:"容易把忙碌当成生活本身，某天抬头才发现，除了简历什么都没攒下。",
+m:"配一个会做饭、会把你拉出门的人，否则你会把日子过成排班表。"},
+{e:"🏙",n:"上海",tag:"体面、清醒，且不打算委屈自己",p:[80,48,83,64,66,35,27],
+d:"你要的不是热闹，是分寸。上海给得起秩序、审美和一整套「怎么活得像样」的范本：咖啡、展览、干净的街道、说话有边界的人。它不追问你的过去，也不太关心你的深夜，但这恰好让你松一口气。\n你能在这里过得很好，前提是你接受它的冷淡——它是那种上限很高、温度很低的好。",
+w:"容易活成一座孤岛：什么都很体面，就是没人真的知道你最近怎么样。",
+m:"配一个愿意主动破冰的人。上海不缺同类，缺的是先开口的那个。"},
+{e:"🍲",n:"广州",tag:"会赚钱，也会好好吃饭",p:[56,69,57,85,67,27,58],
+d:"你对生活的要求很具体：汤要滚、菜要鲜、晚上十点还有地方吃。广州最厉害的地方是它不逼你选——你可以既要事业，也要一碗好粥。它的野心不写在脸上，写在店铺的流水和凌晨还亮着的灯里。\n在这里，「过日子」不是退而求其次，是一件正经事。你会慢慢不那么焦虑，也开始理解为什么有人一辈子只守一家店。",
+w:"容易太安逸，几年后才发现自己没怎么往前走。",
+m:"配一个目标感强又爱吃的人：一个负责往前，一个负责好好吃饭。"},
+{e:"🌆",n:"深圳",tag:"把命押给未来，且心甘情愿",p:[81,42,85,29,73,46,19],
+d:"你不怕重新开始，你怕的是没机会。深圳对所有「什么都没有」的人都很友好：它不问出身，只问你能不能扛。空气里都是「还来得及」，也到处都是「已经太晚」。\n代价很清楚——没有老城区，没有从小吃到大的那家店，也没有人会问你累不累。但你会认识一批同样在拼的人，这可能是你最需要的东西。",
+w:"把健康、感情和休息都当成可以以后再补的项目，但有些补不回来。",
+m:"配一个会强制你休息的人，否则你很可能在第三年突然崩一次。"},
+{e:"🐼",n:"成都",tag:"不着急，反正日子还长",p:[31,67,27,86,63,38,82],
+d:"你对「成功」的渴望没有你以为的那么强，你更在意今天过得舒不舒服。成都是少数几个能把这种想法正当化的城市：茶馆、火锅、朋友、慢慢来。这里的人不卷你，也不评判你。\n你会很快拥有归属感，因为你终于不用解释「我为什么不想拼」。但要接受一件事：它给不了特别高的天花板，只保证你活得自在。",
+w:"安逸久了会失去冲劲，某天想动的时候发现腿已经软了。",
+m:"配一个能时不时拉你出去见世面的人，别让自己彻底泡在舒适区。"},
+{e:"🌿",n:"杭州",tag:"一边加班，一边看风景",p:[63,45,78,74,55,78,52],
+d:"你既想要事业，也舍不得生活。杭州是最接近这个贪心答案的地方：白天在工位上卷，晚上能去湖边走走；收入不低，山也不远。它的温柔是有条件的——房价不温柔，竞争也不温柔。\n你会在这里过得挺拧巴但挺充实：一半时间觉得值得，一半时间想跑。如果有一天你走了，多半不是因为不喜欢，是因为买不起。",
+w:"容易长期卡在「什么都想要、什么都不够」的紧绷状态里。",
+m:"配一个情绪稳定的人。你已经够紧了，不需要再来一个人催你。"},
+{e:"🏯",n:"西安",tag:"有根的人，走到哪都不慌",p:[30,75,55,75,73,43,67],
+d:"你需要一座有厚度的城市。西安的好，不在时髦，在踏实：城墙、老街、几十年不换招牌的店、说话直来直去的邻居。这里的社交是热的，规矩也是真的，人和人之间的距离比一线城市近得多。\n你会在这里很快交到朋友，也会被这座城市的历史感安抚——它提醒你，一代人的焦虑其实没那么大。",
+w:"人情很暖，但也容易变成束缚：你的事很快就会变成大家的事。",
+m:"配一个尊重你边界的人。热闹很好，但你得有一扇能关上的门。"},
+{e:"🌉",n:"重庆",tag:"热闹、生猛，楼下永远有人在等你",p:[68,76,51,64,62,70,58],
+d:"你怕的不是累，是冷清。重庆把「人气」做到了极致：爬坡上坎的街道、半夜还堵车的桥、楼下永远有人在吃火锅。这里的社交不需要理由，坐下就是朋友。\n它的生活感很强，但秩序感一般——路是绕的，事是随缘的。你会在这里活得热闹、真实，偶尔被地形和人流折腾到想骂人。",
+w:"容易被环境带着走，热闹散了之后会突然空虚。",
+m:"配一个安静但稳的人：你负责热闹，他负责收尾。"},
+{e:"🌶",n:"长沙",tag:"快乐是正经事",p:[36,93,37,79,60,60,29],
+d:"你是那种能把气氛撑起来的人，也是那种一个人时会突然垮下来的人。长沙最懂你：它把娱乐当产业，把夜晚当白天，把「开心」当成一件值得认真做的事。\n这里房租不贵，吃的很香，人很吵但很真。你会很快乐，但也会隐隐担心——这样过下去，五年后我在哪？",
+w:"太容易沉在快乐里，计划一拖再拖。",
+m:"配一个能跟你玩、也能在关键时刻提醒你正事的人。"},
+{e:"🌊",n:"厦门",tag:"我要海，也要一点点体面",p:[21,50,17,69,65,89,55],
+d:"你对「大城市」没有执念，你要的是舒服。厦门刚好卡在一个很妙的位置：有海、有干净的街道、有不错的咖啡馆，也没有那么强的压迫感。这里的人不催你成功，海风会替你把情绪吹散。\n代价是机会确实少，年轻人来来去去。你要是留下，多半是想通了——钱少一点，但每天能看见海，这笔账你觉得划算。",
+w:"容易在小圈子里待太久，慢慢失去和更大的世界交手的能力。",
+m:"配一个能远程赚钱、或者不甘于小城的人，不然你们会一起停下来。"},
+{e:"⛰",n:"大理",tag:"我提前退出了那场比赛",p:[12,37,13,56,49,87,28],
+d:"你是真的不太在乎那些指标：工资、title、同龄人的进度表。大理给你的不是逃避，是一个重新定义「过得好」的机会——晒太阳、看云、和陌生人聊天、一天只做一件事。\n这里没有太多机会，也没有太多评判。你会轻松很多，但要有心理准备：待久了，回不去原来的赛道，也不一定想回去。",
+w:"容易把「自由」当成不行动的借口，钱和方向一起拖成空白。",
+m:"配一个有稳定收入或明确节奏的人，诗意是需要有人兜底的。"},
+{e:"🏞",n:"苏州",tag:"把日子过成一件手艺",p:[23,43,69,82,72,72,68],
+d:"你要的是「刚刚好」：城市不能太大，也不能太小；要有秩序，也要有水有树。苏州几乎是这个标准的样板——园林、老城、干净的街道、不吵不闹的邻居。\n它不刺激，但很耐住。你会在这里慢慢变得有耐心，开始在意一顿饭、一件家具、一条走了很多年的路。只是偶尔会想：我是不是过得太早了？",
+w:"容易过早进入「稳定模式」，把还没试过的可能性提前关掉。",
+m:"配一个有点野的人，偶尔把你拽出那条走了很久的路。"},
+{e:"🍂",n:"南京",tag:"在梧桐树影里，把日子过成旧照片",p:[60,58,66,69,82,24,72],
+d:"你要的是一种有厚度的生活——不是一眼惊艳，是越住越有味道。南京的秋天是梧桐铺出来的，路边随便一棵树都比你的年龄大。它不催你快点成功，但会慢慢把你泡得有点文气：你开始逛博物馆，开始在城墙下面散步，开始觉得「慢一点」不等于失败。\n它不轻，也不飘。你在这里待久了，会变成一个心里有东西的人。只是偶尔会想：我是不是太安静了？",
+w:"容易把「有文化」当成不动弹的理由，一边感慨一边把该做的事往后拖。",
+m:"配一个行动力强、能把你从书里拽出来的人：他负责推开门，你负责让屋子有光。"},
+{e:"🌃",n:"香港",tag:"在人挤人的城市里，练出一身效率",p:[82,38,86,28,76,68,40],
+d:"你适合一个密度极高、节奏极快、规则极清楚的地方。香港把整座城市的山和海都塞进了楼与楼之间——你可以在中环开完会，二十多分钟后站在山顶看夜景；也可以在旺角挤完人群，转个弯进茶餐厅吃一碗车仔面。\n它不温柔，但它公平：你付出多少，它就还你多少。你会在这里被逼得更专业、更利落、更知道自己要什么。只是夜里回到那个不大的房间，你会突然想问自己：我是在赶路，还是在生活？",
+w:"容易把自己变成一台只会往前冲的机器——效率上去了，生活的手感没了。",
+m:"配一个真的会生活的人，能把你从日程表里捞出来：你需要有人提醒你，周末不该只是补觉。"},
+{e:"🏛",n:"澳门",tag:"在三十平方公里里，过一种很慢的奢侈",p:[50,62,22,69,82,38,92],
+d:"你适合一个很小、很旧、很慢，但什么都有的地方。澳门从半岛走到路环不用一个小时——葡式碎石路、斑驳的世遗墙面、转角一家开了四十年的茶餐厅、再走几步就是海。\n它不卷，也不急。街上的人多少认识彼此，日子是一格一格过的。你会在这里学会一件很贵的事：把注意力放回眼前。只是偶尔会想：是不是太安静了，我的野心去哪了？",
+w:"容易把「小」过成「窄」——舒服到不想动，最后连想动的念头都没有了。",
+m:"配一个偶尔想往外跑的人：他负责带你看世界，你负责让他知道回家有多好。"},
+{e:"⛵",n:"青岛",tag:"把日子过成海风里的一杯啤酒",p:[44,55,47,76,53,89,53],
+d:"你适合一座带海风、带坡度、还带点烟火气的北方城市。青岛的好不在精致，在痛快——红瓦绿树是真的，八大关的梧桐也是真的，但更真的是塑料袋装的散啤和路边摊的蛤蜊。夏天海雾一上来，整座城都软了；秋天风一硬，人反而精神了。\n这里没人管你穿拖鞋出门，也没人催你三十岁前必须混出个样子。你会慢慢变得爽快、话多、爱约人吃饭。只是偶尔会想：我是不是太舒服了？",
+w:"太容易满足。日子一舒服你就不想往前冲了——别人在会议室里卷，你在海边吹风，等回过神来两年过去了，工资没涨，酒量涨了。",
+m:"配一个「会拽你一把」的人搭伙：你负责把日子过热乎，他负责提醒你 deadline 是明天。"}
+]
+};
+/* ================= 引擎 ================= */
+document.getElementById('introTxt').innerText = DATA.intro;
+document.title = DATA.title + ' · 16城匹配报告';
+
+/* 星空背景 */
+(function () {
+  var box = document.getElementById('stars'), h = '', i, sz, x, y, dl;
+  for (i = 0; i < 80; i++) {
+    sz = (Math.random() * 1.7 + 0.7).toFixed(2);
+    x = (Math.random() * 100).toFixed(2);
+    y = (Math.random() * 100).toFixed(2);
+    dl = (Math.random() * 4).toFixed(2);
+    h += '<i class="star" style="left:' + x + '%;top:' + y + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + dl + 's"></i>';
+  }
+  box.innerHTML = h;
+})();
+
+/* 状态 */
+var TOTAL = DATA.questions.length, SEG = 6;
+var qi = 0, score = [0, 0, 0, 0, 0, 0, 0];
+var cur = null, curPct = 0, curRank = [];
+var BASE = [[2, 11], [3, 15], [3, 14], [4, 17], [2, 13], [2, 13], [1, 9]];
+var SEGNAME = ['第一段 · 你的日常', '第二段 · 你和别人', '第三段 · 你的野心', '第四段 · 你的底色'];
+var MIDTXT = [
+  { r: '1/4', t: '第一段完成', s: '先歇一下。\n接下来的问题会更直接。' },
+  { r: '2/4', t: '已经过半', s: '你对一座城市的要求，开始有形状了。' },
+  { r: '3/4', t: '最后一段', s: '剩下几题，决定你能不能真的住下去。' }
+];
+
+/* 为什么是这里 */
+var WHY = [
+  { h: '你要的是「下楼就有」：地铁、便利店、随时能约到人的商圈。', l: '你不需要多大的城市，生活半径小一点，你反而活得开。' },
+  { h: '你需要人味儿。饭搭子、宵夜、随时能喊出来的人，对你是必需品。', l: '你不怕安静。三天不跟人说话，你也不会慌。' },
+  { h: '你想赢，而且不打算掩饰。你愿意用几年时间换一个更高的位置。', l: '你对爬梯子没那么大兴趣，你更在意这条路是不是自己想走的。' },
+  { h: '你认真吃饭、认真睡觉，日子本身的质量对你很重要。', l: '你能凑合。忙起来的时候，吃饭睡觉都可以往后放。' },
+  { h: '你需要确定性：规则清楚、事情可预期，你才睡得着。', l: '你受得了混乱，甚至有点喜欢那种没被安排好的部分。' },
+  { h: '你需要自然。山、海、云、风对你不是风景，是药。', l: '城市就够你逛了，看海不是你的刚需。' },
+  { h: '你需要根。熟人、老店、走在路上有人认得出你。', l: '你到哪都能重新开始，不被谁记住也不难受。' }
+];
+
+function show(id) {
+  var a = document.getElementsByClassName('screen'), i;
+  for (i = 0; i < a.length; i++) a[i].className = 'screen';
+  document.getElementById(id).className = 'screen on';
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  qi = 0;
+  score = [0, 0, 0, 0, 0, 0, 0];
+  show('s-quiz');
+  renderQ();
+}
+
+function segName(i) {
+  var k = Math.floor(i / SEG);
+  return SEGNAME[k] || SEGNAME[SEGNAME.length - 1];
+}
+
+function renderQ() {
+  var q = DATA.questions[qi];
+  document.getElementById('qIdx').innerHTML = '<b>' + (qi + 1) + '</b> / ' + TOTAL;
+  document.getElementById('qPct').innerText = Math.round(qi / TOTAL * 100) + '%';
+  document.getElementById('qBar').style.width = (qi / TOTAL * 100) + '%';
+  document.getElementById('qSec').innerText = segName(qi);
+  document.getElementById('qTxt').innerText = q.t;
+  var box = document.getElementById('qOpts');
+  box.innerHTML = '';
+  for (var k = 0; k < q.o.length; k++) {
+    (function (idx) {
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.innerText = q.o[idx][0];
+      b.onclick = function () { pick(idx); };
+      box.appendChild(b);
+    })(k);
+  }
+  window.scrollTo(0, 0);
+}
+
+function pick(k) {
+  var w = DATA.questions[qi].o[k][1], dim;
+  for (dim in w) { if (w.hasOwnProperty(dim)) score[parseInt(dim, 10) - 1] += w[dim]; }
+  qi++;
+  if (qi >= TOTAL) { startLoad(); return; }
+  if (qi % SEG === 0) { showMid(); return; }
+  renderQ();
+}
+
+function showMid() {
+  var idx = Math.floor(qi / SEG) - 1;
+  if (idx < 0) idx = 0;
+  if (idx > MIDTXT.length - 1) idx = MIDTXT.length - 1;
+  var m = MIDTXT[idx];
+  document.getElementById('midRing').innerText = m.r;
+  document.getElementById('midTxt').innerText = m.t;
+  document.getElementById('midSub').innerText = m.s;
+  show('s-mid');
+}
+
+function nextSeg() { show('s-quiz'); renderQ(); }
+
+function startLoad() {
+  show('s-load');
+  var a = document.getElementById('ld1'), b = document.getElementById('ld2'), c = document.getElementById('ld3');
+  a.className = 'ld-item'; b.className = 'ld-item'; c.className = 'ld-item';
+  setTimeout(function () { a.className = 'ld-item on'; }, 240);
+  setTimeout(function () { b.className = 'ld-item on'; }, 880);
+  setTimeout(function () { c.className = 'ld-item on'; }, 1500);
+  setTimeout(buildReport, 2250);
+}
+
+function calcUser() {
+  var out = [], i, raw, v;
+  for (i = 0; i < 7; i++) {
+    raw = score[i] || 0;
+    v = (raw - BASE[i][0]) / (BASE[i][1] - BASE[i][0]) * 100;
+    if (v < 0) v = 0;
+    if (v > 100) v = 100;
+    out.push(Math.round(v));
+  }
+  return out;
+}
+
+function dist(a, b) {
+  var s = 0, i, d;
+  for (i = 0; i < a.length; i++) { d = a[i] - b[i]; s += d * d; }
+  return Math.sqrt(s);
+}
+
+function toPct(d) {
+  var v = 96 - (d - 39.1) * 0.598;
+  if (v > 97) v = 97;
+  if (v < 58) v = 58;
+  return Math.round(v);
+}
+
+function rankAll(u) {
+  var arr = [], i;
+  for (i = 0; i < DATA.results.length; i++) arr.push({ i: i, r: DATA.results[i], d: dist(u, DATA.results[i].p) });
+  arr.sort(function (a, b) { return a.d - b.d; });
+  return arr;
+}
+
+function secHTML(n, t, body) {
+  return '<div class="sec"><div class="sec-h"><span class="sec-n">' + n + '</span><span class="sec-t">' + t + '</span></div>' + body + '</div>';
+}
+
+function dimsHTML(u) {
+  var h = '', i;
+  for (i = 0; i < DATA.axes.length; i++) {
+    h += '<div class="dimrow"><span class="nm">' + DATA.axes[i] + '</span><span class="tr"><i style="width:' + u[i] + '%"></i></span><span class="vl">' + u[i] + '</span></div>';
+  }
+  return h;
+}
+
+function radarSVG(u, c) {
+  var cx = 90, cy = 90, R = 66, n = DATA.axes.length, i, j, a, ang, pu = [], pc = [], grid = '', lines = '', labels = '', p;
+  for (i = 0; i < n; i++) {
+    a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    pu.push((cx + Math.cos(a) * R * (0.14 + 0.86 * u[i] / 100)).toFixed(1) + ',' + (cy + Math.sin(a) * R * (0.14 + 0.86 * u[i] / 100)).toFixed(1));
+    pc.push((cx + Math.cos(a) * R * (0.14 + 0.86 * c[i] / 100)).toFixed(1) + ',' + (cy + Math.sin(a) * R * (0.14 + 0.86 * c[i] / 100)).toFixed(1));
+    lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * R).toFixed(1) + '" y2="' + (cy + Math.sin(a) * R).toFixed(1) + '" stroke="rgba(150,170,255,.18)" stroke-width=".6"/>';
+    labels += '<text x="' + (cx + Math.cos(a) * (R + 15)).toFixed(1) + '" y="' + (cy + Math.sin(a) * (R + 15) + 2.6).toFixed(1) + '" fill="#98a2cc" font-size="7.6" text-anchor="middle">' + DATA.axes[i] + '</text>';
+  }
+  var rings = [0.25, 0.5, 0.75, 1];
+  for (i = 0; i < rings.length; i++) {
+    p = [];
+    for (j = 0; j < n; j++) {
+      ang = -Math.PI / 2 + j * 2 * Math.PI / n;
+      p.push((cx + Math.cos(ang) * R * rings[i]).toFixed(1) + ',' + (cy + Math.sin(ang) * R * rings[i]).toFixed(1));
+    }
+    grid += '<polygon points="' + p.join(' ') + '" fill="none" stroke="rgba(150,170,255,.13)" stroke-width=".6"/>';
+  }
+  return '<svg class="radar" width="250" height="250" viewBox="-16 -16 212 212">'
+    + '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff0ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a6ff" stop-opacity=".5"/></linearGradient></defs>'
+    + grid + lines
+    + '<polygon points="' + pc.join(' ') + '" fill="none" stroke="rgba(255,210,150,.55)" stroke-width="1.1" stroke-dasharray="3 3"/>'
+    + '<polygon points="' + pu.join(' ') + '" fill="url(#rg)" stroke="#9fe6ff" stroke-width="1.4" stroke-linejoin="round"/>'
+    + labels + '</svg>';
+}
+
+function whyHTML(u, c) {
+  var list = [], i, out = '', d, t;
+  for (i = 0; i < 7; i++) {
+    list.push({ i: i, s: Math.abs(u[i] - c[i]) - Math.abs(u[i] - 50) * 0.45 });
+  }
+  list.sort(function (a, b) { return a.s - b.s; });
+  for (i = 0; i < 3; i++) {
+    d = list[i].i;
+    t = u[d] >= 50 ? WHY[d].h : WHY[d].l;
+    out += '<div class="why"><b>' + DATA.axes[d] + '</b>：' + t + '（你 ' + u[d] + ' · ' + cur.n + ' ' + c[d] + '）</div>';
+  }
+  return out;
+}
+
+function topDims(r) {
+  var idx = [], i;
+  for (i = 0; i < 7; i++) idx.push(i);
+  idx.sort(function (a, b) { return r.p[b] - r.p[a]; });
+  return DATA.axes[idx[0]] + '、' + DATA.axes[idx[1]];
+}
+
+function altHTML() {
+  var h = '', k, r, p;
+  for (k = 1; k <= 2 && k < curRank.length; k++) {
+    r = curRank[k].r;
+    p = toPct(curRank[k].d);
+    h += '<div class="why"><b>' + r.e + ' ' + r.n + '</b>（' + p + '%）——' + r.tag + '。它的强项是「' + topDims(r) + '」，和你的偏向有重叠。</div>';
+  }
+  return h;
+}
+
+function rankHTML() {
+  var h = '', i, r, p;
+  for (i = 0; i < curRank.length; i++) {
+    r = curRank[i].r;
+    p = toPct(curRank[i].d);
+    h += '<div class="row' + (i === 0 ? ' top' : '') + '"><span class="no">' + (i + 1) + '</span><span class="ct">' + r.n + '</span><span class="pc">' + p + '%</span></div>';
+  }
+  return '<div class="rank">' + h + '</div>';
+}
+
+function buildReport() {
+  var u = calcUser();
+  curRank = rankAll(u);
+  cur = curRank[0].r;
+  curPct = toPct(curRank[0].d);
+
+  document.getElementById('rEmo').innerText = cur.e;
+  document.getElementById('rCity').innerText = cur.n;
+  document.getElementById('rTag').innerText = cur.tag;
+  document.getElementById('rPct').innerHTML = curPct + '<i>%</i>';
+
+  var h = '';
+  h += secHTML('01', '你的 7 维画像', radarSVG(u, cur.p) + dimsHTML(u));
+  h += secHTML('02', '为什么是' + cur.n, whyHTML(u, cur.p));
+  h += secHTML('03', '要小心的地方', '<div class="sec-b">' + cur.w + '</div>');
+  h += secHTML('04', '如果不在这里', altHTML());
+  h += secHTML('05', '16 座城市完整排行', rankHTML());
+  h += '<div class="sec"><div class="sec-h"><span class="sec-n">06</span><span class="sec-t">关于这份报告</span></div>'
+    + '<div class="report">本报告由「16 城 × 7 维」匹配模型生成：把你 24 道题的选择量化成 7 个维度，再与 16 座城市的画像做距离比对。\n'
+    + '它不预测你的未来，也不构成任何人生建议。城市是复杂的，你也是——同一个人二十岁和三十岁会测出不同结果，这很正常。\n'
+    + '仅供娱乐 · 不构成任何人生建议</div></div>';
+  h += '<button class="btn" style="margin-top:22px" onclick="copyResult()">复制我的结果</button>';
+  h += '<div class="shopnote">把结果发给朋友，看看他们测出来是哪座城。</div>';
+
+  document.getElementById('rBody').innerHTML = h;
+  show('s-res');
+}
+
+function copyResult() {
+  var sec = curRank[1] ? curRank[1].r : null;
+  var t = '我在《' + DATA.title + '》测出来：' + cur.n + '（匹配度 ' + curPct + '%）\n「' + cur.tag + '」';
+  if (sec) t += '\n次选：' + sec.n + ' · ' + sec.tag;
+  t += '\n\n16 座城市 × 7 个维度 × 24 道情景题，你也来测测？';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { toast('已复制，去粘贴吧'); }, function () { fallbackCopy(t); });
+  } else {
+    fallbackCopy(t);
+  }
+}
+
+function fallbackCopy(t) {
+  var ta = document.createElement('textarea');
+  ta.value = t;
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); toast('已复制，去粘贴吧'); } catch (e) { toast('长按选择文字复制'); }
+  document.body.removeChild(ta);
+}
+
+function toast(msg) {
+  var d = document.createElement('div');
+  d.innerText = msg;
+  d.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(20,24,52,.96);color:#cfe0ff;font-size:13.5px;padding:11px 20px;border-radius:99px;border:1px solid rgba(150,170,255,.35);z-index:99;white-space:nowrap';
+  document.body.appendChild(d);
+  setTimeout(function () { d.style.opacity = '0'; d.style.transition = 'opacity .4s'; }, 1400);
+  setTimeout(function () { if (d.parentNode) document.body.removeChild(d); }, 1900);
+}
+</script>
+</body>
+</html>
